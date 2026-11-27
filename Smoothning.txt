@@ -1,0 +1,16 @@
+clc;
+clear;
+close all;
+
+I = imread('cameraman.tif');
+
+avg = imfilter(I, fspecial('average'));
+gauss = imfilter(I, fspecial('gaussian'));
+med = medfilt2(I);
+weighted = imfilter(I, [1 2 1; 2 4 2; 1 2 1] / 16);
+
+subplot(2,3,1); imshow(I);        title('Original');
+subplot(2,3,2); imshow(avg);      title('Average Filter');
+subplot(2,3,3); imshow(gauss);    title('Gaussian Filter');
+subplot(2,3,4); imshow(med);      title('Median Filter');
+subplot(2,3,5); imshow(weighted); title('Weighted Average Filter');

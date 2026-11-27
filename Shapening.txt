@@ -1,0 +1,14 @@
+clc;
+clear;
+close all;
+
+I = im2double(imread('cameraman.tif'));
+
+lap = I + imfilter(I, [0 -1 0; -1 4 -1; 0 -1 0]);
+high = I + 0.5 * imfilter(I, [-1 -1 -1; -1 8 -1; -1 -1 -1]);
+unsharp = I + 1.5 * (I - imgaussfilt(I, 2));
+
+subplot(2,2,1); imshow(I);       title('Original');
+subplot(2,2,2); imshow(lap);     title('Laplacian Sharpening');
+subplot(2,2,3); imshow(high);    title('High-Pass Sharpening');
+subplot(2,2,4); imshow(unsharp); title('Unsharp Masking');

@@ -1,0 +1,10 @@
+clc;
+clear;
+close all;
+
+img = imread('pout.tif');
+
+stretched = imadjust(img, stretchlim(img, 0), []);
+
+subplot(1,2,1); imshow(img);       title('Original Image');
+subplot(1,2,2); imshow(stretched); title('Contrast Stretched Image');

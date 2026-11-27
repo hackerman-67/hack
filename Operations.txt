@@ -1,0 +1,18 @@
+clc;
+clear;
+close all;
+
+img = imread('peppers.png');
+
+gray = rgb2gray(img);
+small = imresize(img, 0.5);
+rotated = imrotate(img, 45);
+negative = imcomplement(gray);
+cropped = imcrop(img, [50 40 200 150]);
+
+subplot(2,3,1); imshow(img);      title('Original');
+subplot(2,3,2); imshow(gray);     title('Grayscale');
+subplot(2,3,3); imshow(small);    title('Resized');
+subplot(2,3,4); imshow(rotated);  title('Rotated');
+subplot(2,3,5); imshow(negative); title('Complement');
+subplot(2,3,6); imshow(cropped);  title('Cropped');
