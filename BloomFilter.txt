@@ -1,0 +1,20 @@
+size = 20
+bits = [0] * size
+
+def hash1(word):
+    return sum(ord(c) for c in word) % size
+
+def hash2(word):
+    return len(word) * 7 % size
+
+def add(word):
+    bits[hash1(word)] = 1
+    bits[hash2(word)] = 1
+
+def check(word):
+    return bits[hash1(word)] == 1 and bits[hash2(word)] == 1
+
+add("apple")
+add("banana")
+print(check("apple"))
+print(check("grape"))

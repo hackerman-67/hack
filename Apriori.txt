@@ -1,0 +1,18 @@
+data = [
+    ["milk", "bread", "butter"],
+    ["milk", "bread"],
+    ["milk", "butter"],
+    ["bread", "butter"],
+    ["milk", "bread", "butter"],
+]
+
+pairs = {}
+for basket in data:
+    for a in basket:
+        for b in basket:
+            if a < b:
+                pairs[(a, b)] = pairs.get((a, b), 0) + 1
+
+for pair in pairs:
+    if pairs[pair] >= 3:
+        print(pair, pairs[pair])

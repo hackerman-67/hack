@@ -1,0 +1,5 @@
+from collections import Counter
+
+text = "The cat sat on the mat. The cat was happy!"
+words = text.lower().replace(".", "").replace("!", "").split()
+print(Counter(words))
